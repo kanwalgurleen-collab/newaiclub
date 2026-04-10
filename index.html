@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Club Proposal – CIS Jalandhar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --midnight: #06101e;
+    --royal: #1a3a6b;
+    --gold: #c8972a;
+    --gold-light: #e8b84b;
+    --gold-pale: #fdf3dc;
+    --teal: #1a7a8a;
+    --teal-light: #22a0b4;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --text-dark: #1c1c2e;
+    --text-mid: #3a3a5c;
+    --text-light: #6b7280;
+    --border: #e2d9c8;
+    --accent-red: #c0392b;
+    --accent-green: #1a6b4a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .no-print { display: none; }
+    body { background: white; font-size: 12pt; }
+    .cover { page-break-after: always; }
+    .section { page-break-inside: avoid; }
+    .page-break { page-break-before: always; }
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--navy);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 10px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,151,42,0.12) 0%, transparent 70%);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,122,138,0.15) 0%, transparent 70%);
+  }
+  .cover-inner { position: relative; z-index: 2; text-align: center; max-width: 780px; }
+
+  .emblem {
+    width: 88px; height: 88px;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    background: rgba(200,151,42,0.08);
+  }
+  .emblem svg { width: 44px; height: 44px; }
+
+  .school-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .cover-title span { color: var(--gold-light); }
+  .cover-subtitle {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 40px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  .cover-divider {
+    width: 60px; height: 2px;
+    background: var(--gold);
+    margin: 0 auto 40px;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 40px;
+  }
+  .meta-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,151,42,0.25);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .meta-val {
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .badge-row {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(26,122,138,0.25);
+    border: 1px solid rgba(34,160,180,0.4);
+    color: #7dd3e0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 30px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 24px;
+    line-height: 1.2;
+    position: relative;
+    padding-bottom: 16px;
+  }
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 48px; height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+
+  p { margin-bottom: 14px; color: var(--text-mid); }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin: 28px 0;
+    border-left: 4px solid var(--gold);
+  }
+  .highlight p { color: rgba(255,255,255,0.85); margin: 0; }
+  .highlight strong { color: var(--gold-light); }
+
+  .info-box {
+    background: var(--gold-pale);
+    border: 1px solid #e8d4a0;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .info-box p { margin: 0; color: var(--text-dark); }
+
+  .teal-box {
+    background: #e8f7f9;
+    border: 1px solid #b2dde4;
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .teal-box p { margin: 0; color: var(--text-dark); }
+
+  /* ── GRID CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(10,22,40,0.06);
+  }
+  .card-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+  .card-icon.gold { background: #fef3d0; }
+  .card-icon.teal { background: #d4f0f5; }
+  .card-icon.navy { background: #d8e4f5; }
+  .card-icon.green { background: #d4f0e0; }
+  .card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .card p { font-size: 0.875rem; margin: 0; color: var(--text-light); }
+
+  /* ── UL LISTS ── */
+  ul.styled {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+  }
+  ul.styled li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    color: var(--text-mid);
+    border-bottom: 1px solid #f0ece4;
+    font-size: 0.93rem;
+  }
+  ul.styled li:last-child { border-bottom: none; }
+  ul.styled li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+    top: 10px;
+  }
+
+  ul.check {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+  }
+  ul.check li {
+    padding: 7px 0 7px 30px;
+    position: relative;
+    color: var(--text-mid);
+    font-size: 0.93rem;
+  }
+  ul.check li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent-green);
+    font-weight: 700;
+    font-size: 13px;
+    top: 8px;
+  }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 0.875rem;
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(10,22,40,0.07);
+  }
+  thead {
+    background: var(--navy);
+    color: var(--white);
+  }
+  thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  tbody tr:nth-child(even) { background: #f7f5f0; }
+  tbody td {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-mid);
+    vertical-align: top;
+  }
+  tbody td:first-child { font-weight: 600; color: var(--navy); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* ── ROADMAP ── */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    margin: 28px 0;
+    position: relative;
+  }
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    top: 32px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--teal));
+    z-index: 0;
+  }
+  .roadmap-month {
+    position: relative;
+    z-index: 1;
+    padding: 0 16px;
+    text-align: center;
+  }
+  .month-dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    margin: 20px auto 16px;
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+  .roadmap-month:nth-child(1) .month-dot { background: var(--gold); }
+  .roadmap-month:nth-child(2) .month-dot { background: var(--teal); }
+  .roadmap-month:nth-child(3) .month-dot { background: var(--navy); }
+  .month-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .month-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .roadmap-month:nth-child(1) .month-tag { background: #fef3d0; color: #9a6a00; }
+  .roadmap-month:nth-child(2) .month-tag { background: #d4f0f5; color: #0a6070; }
+  .roadmap-month:nth-child(3) .month-tag { background: #d8e4f5; color: #1a3a6b; }
+  .month-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(10,22,40,0.05);
+  }
+  .month-card ul { margin: 0; padding: 0; list-style: none; }
+  .month-card ul li {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    padding: 4px 0 4px 16px;
+    position: relative;
+  }
+  .month-card ul li::before { content: '·'; position: absolute; left: 4px; color: var(--gold); font-size: 16px; top: 0; }
+
+  /* ── WEEKLY SCHEDULE ── */
+  .week-schedule {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 24px 0;
+    box-shadow: 0 2px 8px rgba(10,22,40,0.06);
+  }
+  .week-header {
+    background: var(--royal);
+    color: var(--white);
+    padding: 14px 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .week-row {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    align-items: stretch;
+  }
+  .week-row:last-child { border-bottom: none; }
+  .week-time {
+    width: 110px;
+    min-width: 110px;
+    background: var(--gold-pale);
+    padding: 14px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    border-right: 1px solid var(--border);
+  }
+  .week-activity {
+    padding: 14px 20px;
+    flex: 1;
+    color: var(--text-mid);
+    font-size: 0.875rem;
+  }
+  .week-activity strong { color: var(--navy); display: block; margin-bottom: 3px; font-size: 0.9rem; }
+
+  /* ── STAT PILLS ── */
+  .stat-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+  }
+  .stat-pill {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 16px 24px;
+    text-align: center;
+    min-width: 130px;
+    flex: 1;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-desc { font-size: 0.8rem; color: rgba(255,255,255,0.7); letter-spacing: 0.3px; }
+
+  /* ── ROLES ── */
+  .role-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .role-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .role-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  .role-desc { font-size: 0.82rem; color: var(--text-light); }
+
+  /* ── ETHICS PANEL ── */
+  .ethics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .ethics-card {
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+  .ethics-card.red { background: #fdf2f2; border-left: 4px solid #c0392b; }
+  .ethics-card.green { background: #f0faf5; border-left: 4px solid #1a6b4a; }
+  .ethics-card.blue { background: #f0f4fd; border-left: 4px solid #1a3a6b; }
+  .ethics-card.gold { background: var(--gold-pale); border-left: 4px solid var(--gold); }
+  .ethics-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .ethics-card.red h4 { color: #c0392b; }
+  .ethics-card.green h4 { color: #1a6b4a; }
+  .ethics-card.blue h4 { color: #1a3a6b; }
+  .ethics-card.gold h4 { color: #8a6010; }
+  .ethics-card p { font-size: 0.83rem; color: var(--text-mid); margin: 0; }
+
+  /* ── CONCLUSION ── */
+  .conclusion-box {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 40px;
+    text-align: center;
+    margin: 30px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .conclusion-box::before {
+    content: '"';
+    position: absolute;
+    top: -20px; left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 180px;
+    color: rgba(200,151,42,0.08);
+    line-height: 1;
+  }
+  .conclusion-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .conclusion-box p {
+    color: rgba(255,255,255,0.75);
+    max-width: 620px;
+    margin: 0 auto 14px;
+    position: relative;
+  }
+  .conclusion-box .signature {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(200,151,42,0.3);
+    color: var(--gold-light);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--midnight);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+  }
+  .footer span { color: var(--gold); }
+
+  /* ── DIVIDERS ── */
+  .h-rule {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  sub-h {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 24px 0 12px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--gold-pale);
+    border: 1px solid #e0c870;
+    color: #7a5500;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 3px 3px;
+    text-transform: uppercase;
+  }
+  .tag.teal { background: #d4f0f5; border-color: #9ad5e0; color: #0a5060; }
+  .tag.navy { background: #d8e4f5; border-color: #a0bde0; color: #1a3060; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 600px) {
+    .two-col { grid-template-columns: 1fr; }
+    .roadmap::before { display: none; }
+    .cover-title { font-size: 2rem; }
+    .week-time { width: 80px; min-width: 80px; font-size: 9px; }
+  }
+
+  strong { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar no-print">Confidential — For CIS Jalandhar Administration Review Only</div>
+
+<!-- ══════════ COVER PAGE ══════════ -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="emblem">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="22" r="20" stroke="#c8972a" stroke-width="1.5"/>
+        <path d="M14 22 L18 18 L22 26 L26 16 L30 22" stroke="#e8b84b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="14" cy="22" r="2" fill="#c8972a"/>
+        <circle cx="30" cy="22" r="2" fill="#c8972a"/>
+        <circle cx="22" cy="10" r="1.5" fill="#e8b84b"/>
+        <circle cx="22" cy="34" r="1.5" fill="#e8b84b"/>
+        <circle cx="10" cy="16" r="1.5" fill="#e8b84b"/>
+        <circle cx="34" cy="16" r="1.5" fill="#e8b84b"/>
+        <circle cx="10" cy="28" r="1.5" fill="#e8b84b"/>
+        <circle cx="34" cy="28" r="1.5" fill="#e8b84b"/>
+      </svg>
+    </div>
+
+    <div class="school-tag">CIS Jalandhar · AI Club Proposal · 2025–26</div>
+
+    <h1 class="cover-title">
+      Proposal for<br>Establishing an<br><span>Artificial Intelligence</span><br>Club
+    </h1>
+
+    <p class="cover-subtitle">Empowering Students of Classes 6–10 to Explore, Create, and Innovate with AI</p>
+    <div class="cover-divider"></div>
+
+    <div class="cover-meta">
+      <div class="meta-card">
+        <div class="meta-label">Submitted To</div>
+        <div class="meta-val">The Principal<br>CIS Jalandhar</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Target Classes</div>
+        <div class="meta-val">Classes 6–10<br>(Primary Focus: Class 9)</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Academic Year</div>
+        <div class="meta-val">2025–26<br>Launch: Term I</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Frequency</div>
+        <div class="meta-val">Weekly Sessions<br>60 min / session</div>
+      </div>
+    </div>
+
+    <div class="badge-row">
+      <span class="badge">NEP 2020 Aligned</span>
+      <span class="badge">CBSE Compliant</span>
+      <span class="badge">Future-Ready</span>
+      <span class="badge">Project-Based Learning</span>
+      <span class="badge">Skill Development</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MAIN CONTENT ══════════ -->
+<div class="container">
+
+  <!-- ── SECTION 1: INTRODUCTION ── -->
+  <div class="section">
+    <div class="section-num">Section 01</div>
+    <h2 class="section-title">Introduction — Why AI Now?</h2>
+
+    <p>We are living in what historians will call <strong>the AI Age</strong> — a period of transformation as profound as the Industrial Revolution. Artificial Intelligence is no longer a futuristic concept confined to research labs; it is embedded in the search engines our students use, the recommendation systems they interact with, and the tools that are reshaping every profession from medicine to agriculture.</p>
+
+    <p>India is positioning itself as a global AI powerhouse. The Government's <strong>National AI Strategy (NITI Aayog)</strong> and the <strong>IndiaAI Mission (2024)</strong> emphasise that AI literacy must begin at the school level. Our students — particularly those in Classes 6 to 10 — are at the exact inflection point where early exposure to AI concepts can define their academic and career trajectories.</p>
+
+    <div class="highlight">
+      <p><strong>The World Economic Forum</strong> projects that 65% of children entering primary school today will work in jobs that do not yet exist — and the majority of those roles will require AI fluency. Waiting until college to introduce AI is no longer an option.</p>
+    </div>
+
+    <p>An <strong>AI Club</strong> in our school is not an extravagance — it is a necessity. It bridges the gap between classroom theory and real-world application, creating a safe, structured space for students to explore, question, create, and build with AI tools under guided mentorship.</p>
+
+    <div class="stat-row">
+      <div class="stat-pill"><span class="stat-num">85M+</span><span class="stat-desc">AI-related jobs globally by 2030</span></div>
+      <div class="stat-pill"><span class="stat-num">₹20T</span><span class="stat-desc">India's projected AI economy by 2035</span></div>
+      <div class="stat-pill"><span class="stat-num">2026</span><span class="stat-desc">CBSE AI curriculum from Class 3</span></div>
+      <div class="stat-pill"><span class="stat-num">40%</span><span class="stat-desc">of today's skills will be obsolete by 2030</span></div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: ALIGNMENT ── -->
+  <div class="section">
+    <div class="section-num">Section 02</div>
+    <h2 class="section-title">Alignment with CBSE &amp; NEP 2020</h2>
+
+    <p>This proposal is not simply an add-on activity — it is a <strong>direct pedagogical extension</strong> of CBSE's own curriculum roadmap and the National Education Policy 2020's vision for transforming Indian schooling.</p>
+
+    <sub-h>2.1 CBSE Curriculum Integration</sub-h>
+    <div class="info-box">
+      <p>CBSE has officially announced the integration of <strong>Artificial Intelligence and Computational Thinking</strong> as part of the core curriculum <strong>from Class 3 onwards</strong>, with full rollout in the <strong>2026–27 academic year</strong>. AI is already a recognised <strong>skill subject</strong> (Code 417) for Classes 9 and 10, and features in the Class 11–12 Applied Mathematics and Computer Science tracks.</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>CBSE Initiative</th>
+          <th>AI Club Alignment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI Skill Subject (Code 417) — Classes 9 &amp; 10</td>
+          <td>Club sessions directly reinforce classroom AI concepts through hands-on practice</td>
+        </tr>
+        <tr>
+          <td>Computational Thinking from Class 3 (2026–27)</td>
+          <td>Club prepares younger students (Class 6–8) ahead of the curriculum shift</td>
+        </tr>
+        <tr>
+          <td>AI Project Cycle (CBSE textbook)</td>
+          <td>Monthly mini-projects follow the exact AI Project Cycle methodology</td>
+        </tr>
+        <tr>
+          <td>Data Literacy &amp; Logical Thinking</td>
+          <td>Weekly activities include dataset exploration and pattern recognition</td>
+        </tr>
+        <tr>
+          <td>CBSE Skill Education Framework</td>
+          <td>Club activities are structured as experiential skill-building, not passive learning</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <sub-h>2.2 NEP 2020 Pillars Addressed</sub-h>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon gold">🎯</div>
+        <h4>Competency-Based Learning</h4>
+        <p>NEP 2020 shifts focus from rote memorisation to competencies. AI Club builds verifiable skills — coding, problem-solving, tool proficiency.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">🔬</div>
+        <h4>Experiential &amp; Project-Based</h4>
+        <p>NEP emphasises learning by doing. Every AI Club session involves making, building, or creating — not just reading or listening.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon navy">🤝</div>
+        <h4>Multidisciplinary Approach</h4>
+        <p>NEP promotes cross-subject integration. AI projects naturally blend Math, Science, Social Studies, Language, and Technology.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon green">🌱</div>
+        <h4>Future-Ready Skill Development</h4>
+        <p>NEP explicitly mentions coding, AI, and digital literacy as essential 21st-century skills. The AI Club is the implementation vehicle.</p>
+      </div>
+    </div>
+
+    <div class="teal-box">
+      <p><strong>NEP 2020 Section 4.6 states:</strong> Students should be exposed to coding and computational thinking starting from middle school. The AI Club directly operationalises this mandate within our school's existing structure, requiring no changes to the formal timetable.</p>
+    </div>
+  </div>
+
+  <!-- ── SECTION 3: OBJECTIVES ── -->
+  <div class="section">
+    <div class="section-num">Section 03</div>
+    <h2 class="section-title">Objectives of the AI Club</h2>
+
+    <p>The AI Club operates across three interconnected dimensions: <strong>Learning</strong>, <strong>Innovation</strong>, and <strong>Skill Development</strong> — each reinforcing the other.</p>
+
+    <div class="two-col">
+      <div>
+        <sub-h>Learning Objectives</sub-h>
+        <ul class="check">
+          <li>Understand core AI concepts: Machine Learning, Natural Language Processing, Computer Vision</li>
+          <li>Learn the <strong>AI Project Cycle</strong> (Problem → Data → Model → Evaluation → Deployment)</li>
+          <li>Develop data literacy — reading, interpreting, and working with datasets</li>
+          <li>Understand how AI tools like ChatGPT, image generators, and recommendation systems work</li>
+          <li>Cultivate ethical awareness around AI: bias, privacy, and responsibility</li>
+        </ul>
+      </div>
+      <div>
+        <sub-h>Innovation Objectives</sub-h>
+        <ul class="check">
+          <li>Solve real-world school and community problems using AI tools</li>
+          <li>Build and present original AI-assisted projects</li>
+          <li>Participate in inter-school hackathons and innovation challenges</li>
+          <li>Develop a culture of creative experimentation and fearless ideation</li>
+          <li>Create a student-led innovation showcase each academic year</li>
+        </ul>
+      </div>
+    </div>
+
+    <sub-h>Skill Development Objectives</sub-h>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon gold">💻</div>
+        <h4>Technical Skills</h4>
+        <p>Basic Python, prompt engineering, using AI APIs, data visualisation, automation with no-code tools</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">🧠</div>
+        <h4>Critical Thinking</h4>
+        <p>Analysing AI outputs, questioning algorithmic decisions, evaluating information credibility</p>
+      </div>
+      <div class="card">
+        <div class="card-icon navy">🎤</div>
+        <h4>Communication</h4>
+        <p>Presenting projects, writing project reports, explaining technical ideas to non-technical audiences</p>
+      </div>
+      <div class="card">
+        <div class="card-icon green">🤝</div>
+        <h4>Collaboration</h4>
+        <p>Teamwork in project groups, peer review culture, constructive feedback and iteration</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 4: KEY ACTIVITIES ── -->
+  <div class="section">
+    <div class="section-num">Section 04</div>
+    <h2 class="section-title">Key Activities</h2>
+
+    <sub-h>Weekly Activities</sub-h>
+    <table>
+      <thead>
+        <tr><th>Activity Type</th><th>Description</th><th>Duration</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🤖 AI Tool Exploration</td>
+          <td>Structured exploration of one AI tool per session — ChatGPT, DALL·E, Canva AI, Google Gemini, Scratch AI, etc. Students use, critique, and document their findings.</td>
+          <td>15 min</td>
+        </tr>
+        <tr>
+          <td>🔍 Concept Deep Dive</td>
+          <td>Short, student-friendly explanations of one AI concept (e.g., "How does autocorrect work?", "What is training data?"). Followed by Q&amp;A.</td>
+          <td>15 min</td>
+        </tr>
+        <tr>
+          <td>🛠 Hands-On Build</td>
+          <td>Core of each session. Students work on mini-projects, automations, or challenge tasks related to the week's theme.</td>
+          <td>25 min</td>
+        </tr>
+        <tr>
+          <td>📣 Share &amp; Reflect</td>
+          <td>Two-minute show-and-tell. Students share what they built, what surprised them, and one question they still have.</td>
+          <td>5 min</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <sub-h>Monthly Activities</sub-h>
+    <ul class="styled">
+      <li><strong>Mini Project Sprint (Month-End):</strong> Teams of 3–4 students build a complete AI project in one session around a given theme (e.g., "AI for our school", "AI for agriculture")</li>
+      <li><strong>Guest Session:</strong> Online/offline talk by an engineer, researcher, or AI professional — many are accessible pro bono through platforms like IIT open days and Nasscom initiatives</li>
+      <li><strong>AI in the News:</strong> Students research and present one current AI news story, fostering media literacy and awareness</li>
+      <li><strong>Challenge Problem:</strong> A real-world problem posed by a teacher or community member; students brainstorm AI-based solutions</li>
+    </ul>
+
+    <sub-h>Termly/Annual Activities</sub-h>
+    <ul class="styled">
+      <li><strong>Inter-School AI Hackathon:</strong> Compete with other CBSE schools in a 4-hour design-and-build challenge</li>
+      <li><strong>AI Innovation Showcase:</strong> Annual exhibition open to parents and community — students present their best projects</li>
+      <li><strong>CBSE AI Olympiad Participation:</strong> Club members are prepared to represent the school in CBSE-sanctioned competitions</li>
+      <li><strong>Community Problem Solving Project:</strong> One project per year addressing a real problem identified in the local community</li>
+    </ul>
+  </div>
+
+  <!-- ── SECTION 5: SAMPLE PROJECTS ── -->
+  <div class="section">
+    <div class="section-num">Section 05</div>
+    <h2 class="section-title">Sample Projects Students Can Build</h2>
+
+    <p>All projects below are realistic for school students with 1–4 months of AI Club experience, using free or low-cost tools.</p>
+
+    <table>
+      <thead>
+        <tr><th>Project</th><th>Tools Used</th><th>Subject Link</th><th>Complexity</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🌿 Plant Disease Detector</td>
+          <td>Teachable Machine (Google), Camera</td>
+          <td>Biology, Agriculture</td>
+          <td>⭐⭐</td>
+        </tr>
+        <tr>
+          <td>📝 School Notice Summariser</td>
+          <td>ChatGPT API / Gemini</td>
+          <td>English, Civics</td>
+          <td>⭐</td>
+        </tr>
+        <tr>
+          <td>🌦 AI Weather Story Generator</td>
+          <td>Open-Meteo API + ChatGPT</td>
+          <td>Geography, Language</td>
+          <td>⭐⭐</td>
+        </tr>
+        <tr>
+          <td>♻️ Waste Sorting AI</td>
+          <td>Teachable Machine, Scratch</td>
+          <td>Environmental Science</td>
+          <td>⭐⭐</td>
+        </tr>
+        <tr>
+          <td>🗺 Village/City Problem Mapper</td>
+          <td>AI + Google Maps + Slides</td>
+          <td>Social Science, Maths</td>
+          <td>⭐⭐</td>
+        </tr>
+        <tr>
+          <td>🎨 Regional Art Style Generator</td>
+          <td>DALL·E / Adobe Firefly</td>
+          <td>Art &amp; Culture, History</td>
+          <td>⭐</td>
+        </tr>
+        <tr>
+          <td>📊 School Survey Data Visualiser</td>
+          <td>Python (basic) / Google Sheets AI</td>
+          <td>Mathematics, Statistics</td>
+          <td>⭐⭐⭐</td>
+        </tr>
+        <tr>
+          <td>🤖 Subject Doubt Chatbot</td>
+          <td>ChatGPT API, simple web interface</td>
+          <td>All Subjects</td>
+          <td>⭐⭐⭐</td>
+        </tr>
+        <tr>
+          <td>🏥 Health Habit Tracker</td>
+          <td>Spreadsheet + AI analysis</td>
+          <td>Physical Education, Health</td>
+          <td>⭐⭐</td>
+        </tr>
+        <tr>
+          <td>🌾 Crop Recommendation System</td>
+          <td>Python ML (basic), Kaggle dataset</td>
+          <td>Agriculture, Science</td>
+          <td>⭐⭐⭐</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="teal-box">
+      <p><strong>Note on tools:</strong> Google's Teachable Machine, Scratch AI extensions, ChatGPT (free tier), and DALL·E are all accessible with a school email ID. No paid subscriptions are required for the first 6 months of operation.</p>
+    </div>
+  </div>
+
+  <!-- ── SECTION 6: IMPLEMENTATION ── -->
+  <div class="section page-break">
+    <div class="section-num">Section 06</div>
+    <h2 class="section-title">Implementation Plan</h2>
+
+    <sub-h>Phase 1 — Foundation (Weeks 1–3)</sub-h>
+    <ul class="styled">
+      <li>Obtain Principal's approval and designate a Teacher-Coordinator</li>
+      <li>Issue club membership form to Classes 6–10 (target: 25–35 members)</li>
+      <li>Reserve a classroom/computer lab for weekly sessions (Saturday or after school)</li>
+      <li>Conduct an orientation session: "What is AI? Why does it matter to you?"</li>
+      <li>Elect student office-bearers: President, Secretary, Project Leads</li>
+    </ul>
+
+    <sub-h>Phase 2 — Launch (Weeks 4–8)</sub-h>
+    <ul class="styled">
+      <li>Begin structured weekly sessions following the 60-minute session plan</li>
+      <li>Introduce the first AI tool: ChatGPT / Google Gemini for exploration</li>
+      <li>Launch the first group mini-project at Month 1 end</li>
+      <li>Create a club WhatsApp/Google Classroom group for resource sharing</li>
+      <li>Display club work on the school notice board to generate interest</li>
+    </ul>
+
+    <sub-h>Phase 3 — Build &amp; Scale (Month 2 onwards)</sub-h>
+    <ul class="styled">
+      <li>Deepen technical skills: introduce Teachable Machine, basic Python, APIs</li>
+      <li>Form project teams for the end-of-term showcase</li>
+      <li>Register for external competitions (ATL Marathon, CBSE AI competitions)</li>
+      <li>Invite a guest speaker (online) from the AI industry or academia</li>
+      <li>Document everything in a club portfolio (digital + physical)</li>
+    </ul>
+
+    <sub-h>Club Structure &amp; Roles</sub-h>
+    <div class="role-list">
+      <div class="role-item">
+        <div class="role-name">Club President</div>
+        <div class="role-desc">Class 9/10 student. Leads sessions, liaises with teacher-coordinator, represents club in school events.</div>
+      </div>
+      <div class="role-item">
+        <div class="role-name">Secretary</div>
+        <div class="role-desc">Maintains attendance, session notes, project documentation, and communication.</div>
+      </div>
+      <div class="role-item">
+        <div class="role-name">Project Lead (×3)</div>
+        <div class="role-desc">Each leads one project team of 4–5 members. Facilitates collaboration and tracks milestones.</div>
+      </div>
+      <div class="role-item">
+        <div class="role-name">Tech Buddy (×2)</div>
+        <div class="role-desc">Handles equipment, tool access, and assists members with technical difficulties.</div>
+      </div>
+      <div class="role-item">
+        <div class="role-name">Teacher-Coordinator</div>
+        <div class="role-desc">Faculty mentor. Provides oversight, approves content, connects club to school administration.</div>
+      </div>
+      <div class="role-item">
+        <div class="role-name">All Members (25–35)</div>
+        <div class="role-desc">Classes 6–10 students selected through a brief application form to ensure motivated participation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 7: RESOURCES ── -->
+  <div class="section">
+    <div class="section-num">Section 07</div>
+    <h2 class="section-title">Resources Required</h2>
+
+    <p>The AI Club is designed to be <strong>low-cost and high-impact</strong>, leveraging existing school infrastructure and freely available tools.</p>
+
+    <table>
+      <thead>
+        <tr><th>Resource</th><th>Requirement</th><th>Estimated Cost</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Computer Lab / Classroom</td>
+          <td>1 session per week (60 min)</td>
+          <td>Nil (existing)</td>
+          <td>10–15 computers sufficient for pairs</td>
+        </tr>
+        <tr>
+          <td>Internet Connection</td>
+          <td>Broadband / Wi-Fi</td>
+          <td>Nil (existing)</td>
+          <td>Existing school connection adequate</td>
+        </tr>
+        <tr>
+          <td>Projector / Smart Board</td>
+          <td>For demonstrations</td>
+          <td>Nil (existing)</td>
+          <td>Standard classroom equipment</td>
+        </tr>
+        <tr>
+          <td>ChatGPT / Gemini Access</td>
+          <td>Free tier accounts</td>
+          <td>Nil</td>
+          <td>Free with Google / email account</td>
+        </tr>
+        <tr>
+          <td>Teachable Machine (Google)</td>
+          <td>Browser-based, free</td>
+          <td>Nil</td>
+          <td>No installation required</td>
+        </tr>
+        <tr>
+          <td>Python (Anaconda/Replit)</td>
+          <td>Free IDE</td>
+          <td>Nil</td>
+          <td>Replit works fully in browser</td>
+        </tr>
+        <tr>
+          <td>Printed Worksheets / Resources</td>
+          <td>~25 copies/session</td>
+          <td>≈ ₹200/month</td>
+          <td>CBSE CBSE AI textbook is free PDF</td>
+        </tr>
+        <tr>
+          <td>Student Project Materials</td>
+          <td>Poster boards, markers</td>
+          <td>≈ ₹500/term</td>
+          <td>For showcase presentations</td>
+        </tr>
+        <tr>
+          <td>Annual Showcase / Event</td>
+          <td>One event per year</td>
+          <td>≈ ₹2,000–3,000</td>
+          <td>Banners, certificates, refreshments</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-box">
+      <p><strong>Total Estimated Annual Cost: ₹6,000–8,000</strong> — a minimal investment for a structured, curriculum-aligned programme that benefits 30+ students directly and creates a lasting innovation culture in the school.</p>
+    </div>
+  </div>
+
+  <!-- ── SECTION 8: TEACHERS ── -->
+  <div class="section">
+    <div class="section-num">Section 08</div>
+    <h2 class="section-title">Role of Teachers &amp; Mentors</h2>
+
+    <p>Teachers are not expected to be AI experts. Their role is that of a <strong>learning facilitator and ethical guide</strong> — creating space for students to explore, while ensuring responsible use and connecting AI concepts to the CBSE curriculum.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon gold">📚</div>
+        <h4>Content Alignment</h4>
+        <p>Help students connect AI Club projects to their current CBSE syllabus topics — e.g., a Biology teacher connecting a plant disease detector to Class 9 plant biology.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">🛡</div>
+        <h4>Safety &amp; Ethics Oversight</h4>
+        <p>Ensure all AI tool usage adheres to school internet policies and age-appropriate content guidelines. Monitor for misuse and guide responsible behaviour.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon navy">🏆</div>
+        <h4>Project Mentorship</h4>
+        <p>Guide project teams in scoping their ideas realistically, providing domain knowledge, and helping students prepare for presentations and competitions.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon green">📈</div>
+        <h4>Progress Documentation</h4>
+        <p>Maintain a club portfolio, track student participation and skill growth, and submit a brief termly report to the Principal documenting club achievements.</p>
+      </div>
+    </div>
+
+    <div class="teal-box">
+      <p><strong>Teacher Capacity Building:</strong> CBSE offers free AI teacher training through its CBSE-i platform and the AI for India programme (in partnership with Nasscom and Google). The school can nominate 1–2 teachers for these certifications at no cost.</p>
+    </div>
+  </div>
+
+  <!-- ── SECTION 9: OUTCOMES ── -->
+  <div class="section">
+    <div class="section-num">Section 09</div>
+    <h2 class="section-title">Expected Outcomes for Students</h2>
+
+    <sub-h>Skills Gained</sub-h>
+    <div class="two-col">
+      <div>
+        <ul class="check">
+          <li>AI tool proficiency (ChatGPT, image generators, data tools)</li>
+          <li>Basic Python and no-code ML experience</li>
+          <li>Data literacy and visualisation</li>
+          <li>Prompt engineering and AI communication</li>
+          <li>Project planning and execution</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="check">
+          <li>Presentation and public speaking</li>
+          <li>Critical thinking and algorithmic reasoning</li>
+          <li>Teamwork and collaborative problem-solving</li>
+          <li>Research and information evaluation skills</li>
+          <li>Ethical decision-making in technology contexts</li>
+        </ul>
+      </div>
+    </div>
+
+    <sub-h>Career Awareness</sub-h>
+    <p>Students will be exposed to careers in AI, Data Science, Machine Learning Engineering, Prompt Design, AI Ethics, Robotics, and Entrepreneurship — fields they may not discover through the standard curriculum. Early exposure creates informed career choices and reduces the anxiety of choosing between Science and Commerce streams.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon gold">💡</div>
+        <h4>Creativity</h4>
+        <p>Students develop the confidence to combine AI with their own creative ideas — building solutions no textbook prescribes.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon teal">🧩</div>
+        <h4>Problem-Solving Mindset</h4>
+        <p>Regular exposure to real-world challenges trains students to approach problems systematically and iteratively — a skill valued across all disciplines.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon navy">🏅</div>
+        <h4>Portfolio &amp; Recognition</h4>
+        <p>Students graduate with a project portfolio that strengthens college applications and scholarship candidatures significantly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 10: SAFETY & ETHICS ── -->
+  <div class="section">
+    <div class="section-num">Section 10</div>
+    <h2 class="section-title">Safety &amp; Ethical Use of AI</h2>
+
+    <p>The AI Club takes a <strong>safety-first approach</strong>. Before any tool is introduced, students complete a structured orientation on ethical and responsible AI use. This is embedded into every session — not treated as a one-time lecture.</p>
+
+    <div class="ethics-grid">
+      <div class="ethics-card red">
+        <h4>⚠ Data Privacy</h4>
+        <p>Students will never input personal information, school data, or photographs of individuals into AI tools. All prompts use fictional or anonymised data.</p>
+      </div>
+      <div class="ethics-card green">
+        <h4>✓ Academic Integrity</h4>
+        <p>Students learn to use AI as a <em>collaborator</em>, not a replacement for thinking. All work is submitted with a clear disclosure of AI assistance used.</p>
+      </div>
+      <div class="ethics-card blue">
+        <h4>🔍 Critical Verification</h4>
+        <p>Students are trained to fact-check AI outputs before using them. "AI can be wrong" is a foundational lesson in every module.</p>
+      </div>
+      <div class="ethics-card gold">
+        <h4>⚖ Bias Awareness</h4>
+        <p>Students explore how AI systems can reflect societal biases, examining real examples and discussing fair and equitable AI design.</p>
+      </div>
+      <div class="ethics-card green">
+        <h4>🌐 Digital Citizenship</h4>
+        <p>Responsible online behaviour, copyright awareness, and the social impact of automation are covered in dedicated sessions each term.</p>
+      </div>
+      <div class="ethics-card blue">
+        <h4>📋 Usage Policy</h4>
+        <p>Every club member and parent signs a clear AI Usage Agreement outlining permitted tools, content boundaries, and consequences for misuse.</p>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <p><strong>Safety Governance:</strong> All AI tool usage occurs exclusively within supervised sessions. No student will independently access club-designated AI tools outside of sessions without explicit parental and teacher permission. The Teacher-Coordinator retains the right to immediately suspend any tool that raises safety concerns.</p>
+    </div>
+  </div>
+
+  <!-- ── SECTION 11: 3-MONTH ROADMAP ── -->
+  <div class="section page-break">
+    <div class="section-num">Section 11 — Bonus</div>
+    <h2 class="section-title">3-Month Activity Roadmap</h2>
+
+    <div class="roadmap">
+      <div class="roadmap-month">
+        <div class="month-dot"></div>
+        <div class="month-label">Month 1</div>
+        <div class="month-tag">Explore</div>
+        <div class="month-card">
+          <ul>
+            <li>Orientation: What is AI?</li>
+            <li>Tool exploration: ChatGPT &amp; Gemini</li>
+            <li>Concept: How does AI learn?</li>
+            <li>Activity: Write prompts, compare outputs</li>
+            <li>Project: "AI describes our school"</li>
+            <li>Ethics session: AI facts vs. fiction</li>
+            <li>Mini showcase: best prompts presented</li>
+          </ul>
+        </div>
+      </div>
+      <div class="roadmap-month">
+        <div class="month-dot"></div>
+        <div class="month-label">Month 2</div>
+        <div class="month-tag">Create</div>
+        <div class="month-card">
+          <ul>
+            <li>Introduce: Teachable Machine</li>
+            <li>Concept: Training data &amp; labels</li>
+            <li>Activity: Train an image classifier</li>
+            <li>Tool: DALL·E / Adobe Firefly</li>
+            <li>Project: Plant/Waste detector prototype</li>
+            <li>Ethics: AI bias &amp; fairness</li>
+            <li>Guest speaker (online session)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="roadmap-month">
+        <div class="month-dot"></div>
+        <div class="month-label">Month 3</div>
+        <div class="month-tag">Innovate</div>
+        <div class="month-card">
+          <ul>
+            <li>Introduce: Python basics / Replit</li>
+            <li>Concept: AI Project Cycle (CBSE)</li>
+            <li>Team project sprint begins</li>
+            <li>Community problem challenge</li>
+            <li>Prepare showcase presentations</li>
+            <li>Ethics: Responsible AI deployment</li>
+            <li>Term 1 AI Innovation Showcase!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <sub-h>Sample Weekly Session Plan (60 Minutes)</sub-h>
+    <div class="week-schedule">
+      <div class="week-header">📅 Sample Session — Week 5: "Teaching a Machine to See"</div>
+      <div class="week-row">
+        <div class="week-time">0:00–0:10</div>
+        <div class="week-activity"><strong>Warm-Up &amp; Review</strong>Quick recap of last week's concepts. Students share one thing they tried with ChatGPT since the last session.</div>
+      </div>
+      <div class="week-row">
+        <div class="week-time">0:10–0:20</div>
+        <div class="week-activity"><strong>Concept Introduction</strong>Teacher-Coordinator explains: "What is image recognition? How does Netflix know what you like?" — simple, visual explanation with 2–3 real-world examples.</div>
+      </div>
+      <div class="week-row">
+        <div class="week-time">0:20–0:25</div>
+        <div class="week-activity"><strong>Tool Demo</strong>Live demo of Google Teachable Machine — train a classifier to recognise hand signs for "yes" and "no" in 3 minutes. Students watch, react, ask questions.</div>
+      </div>
+      <div class="week-row">
+        <div class="week-time">0:25–0:50</div>
+        <div class="week-activity"><strong>Hands-On Build</strong>Pairs of students train their own Teachable Machine model — classify objects of their choice. Experiment: What happens with more/less training data? Record observations.</div>
+      </div>
+      <div class="week-row">
+        <div class="week-time">0:50–0:58</div>
+        <div class="week-activity"><strong>Share &amp; Reflect</strong>3 pairs share their model + one surprising finding. Class discusses: "What could go wrong with a model trained only in our classroom?"</div>
+      </div>
+      <div class="week-row">
+        <div class="week-time">0:58–1:00</div>
+        <div class="week-activity"><strong>Exit Challenge</strong>Each student submits a sticky note: "One job this AI could do / One job it definitely cannot do." Displayed on club board.</div>
+      </div>
+    </div>
+
+    <div class="tag">60-min session</div>
+    <div class="tag">No special equipment</div>
+    <div class="tag teal">CBSE AI Cycle aligned</div>
+    <div class="tag navy">NEP 2020 experiential</div>
+  </div>
+
+  <!-- ── SECTION 12: CONCLUSION ── -->
+  <div class="section">
+    <div class="section-num">Section 12</div>
+    <h2 class="section-title">Conclusion</h2>
+
+    <p>The AI Club is not a trend. It is not an experiment. It is our school's deliberate, structured response to one of the most significant shifts in human history — and our students are at the centre of it.</p>
+
+    <p>CBSE has set the direction. NEP 2020 has provided the framework. The IndiaAI Mission has signalled national urgency. What remains is for us — as educators and administrators — to take the step that will give our students a genuine head start.</p>
+
+    <div class="conclusion-box">
+      <h3>A Request for Your Support</h3>
+      <p>We respectfully request your approval to establish the AI Club in our school, beginning this academic term. With your authorisation, we are prepared to immediately begin student registration, designate a teacher-coordinator, and commence the first session within three weeks.</p>
+      <p>The investment is minimal. The infrastructure already exists. The curriculum mandate is already in place. What the club requires is your vision and your go-ahead.</p>
+      <p>Our students will not simply learn <em>about</em> AI — they will learn to <em>use</em> AI responsibly, to <em>question</em> it critically, and to <em>build</em> with it creatively. That is exactly the kind of education that will make them not just employable, but indispensable — in any future they choose.</p>
+      <div class="signature">Respectfully submitted for your consideration and approval · AI Club Proposal Committee · 2025–26</div>
+    </div>
+
+    <div class="info-box">
+      <p><strong>Next Step:</strong> Upon receiving approval, we will schedule a 15-minute briefing meeting with you to discuss the implementation timeline, designate the Teacher-Coordinator, and begin student outreach within the week.</p>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  <span>AI CLUB PROPOSAL</span> · CBSE-Affiliated School · Academic Year 2025–26 · Aligned with NEP 2020 &amp; CBSE AI Curriculum · Confidential
+</div>
+
+</body>
+</html>
